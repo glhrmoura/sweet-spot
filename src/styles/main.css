@@ -76,11 +76,13 @@ body {
   object-fit: contain;
   clip-path: inset(0 0 0 var(--edge));
   opacity: 0;
+  transition: opacity 0s linear 0.25s;
   pointer-events: none;
 }
 
 .stage[data-phase='menu'] .stage__poster {
   opacity: 1;
+  transition: none;
 }
 
 .stage:is([data-phase='menu'], [data-phase='settings'], [data-phase='over']) :is(.stage__scene, .stage__poster) {
@@ -100,6 +102,7 @@ body {
 
 .stage.is-entering .stage__poster {
   opacity: 1;
+  transition: none;
 }
 
 .stage.is-entering .stage__scene {
