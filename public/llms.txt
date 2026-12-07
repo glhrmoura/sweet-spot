@@ -1,0 +1,7 @@
+# Sweet Spot
+
+> One-tap golf game for the browser where it all comes down to timing.
+
+Hold to charge the swing and let go at the right moment to land the ball on the green. Ten holes, a pace that keeps picking up and a best score saved in the browser. Available in Portuguese and English, with three difficulty levels.
+
+- [Play Sweet Spot](https://glhrmoura-sweet-spot.netlify.app/)
