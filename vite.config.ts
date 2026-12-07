@@ -23,7 +23,11 @@ function inlineCss(): Plugin {
         });
         if (!css) return html;
         const { code } = transform({ filename: 'inline.css', code: Buffer.from(css), minify: true });
-        return output.replace('</head>', `<style>${code.toString()}</style></head>`);
+        const fonts = Object.keys(bundle)
+          .filter((file) => file.endsWith('.woff2'))
+          .map((file) => `<link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin>`)
+          .join('');
+        return output.replace('</head>', `${fonts}<style>${code.toString()}</style></head>`);
       },
     },
   };
