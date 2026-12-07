@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#007f59" />
     <title>Sweet Spot · Golfe no tempo certo</title>
+    <meta name="description" content="Golfe de um toque no navegador: segure, solte no tempo certo e encadeie acertos em dez buracos." />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/golf.riv" as="fetch" crossorigin />
-    <link rel="preload" href="/menu-idle.webp" as="image" />
+    <link rel="preload" href="/menu-idle.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
   <body>
     <main class="app">
       <div class="stage" id="stage" data-phase="menu" data-i18n-label="stageLabel" aria-label="Campo de golfe. Segure para carregar a tacada e solte para bater." role="application">
-        <img class="stage__poster" src="/menu-idle.webp" alt="" aria-hidden="true" />
+        <img class="stage__poster" src="/menu-idle.webp" alt="" aria-hidden="true" fetchpriority="high" />
         <canvas class="stage__scene" id="scene"></canvas>
         <canvas class="stage__meter" id="meter"></canvas>
 
