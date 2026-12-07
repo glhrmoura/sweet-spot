@@ -27,7 +27,11 @@ function inlineCss(): Plugin {
           .filter((file) => file.endsWith('.woff2'))
           .map((file) => `<link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin>`)
           .join('');
-        return output.replace('</head>', `${fonts}<style>${code.toString()}</style></head>`);
+        const runtime = Object.values(bundle).find(
+          (chunk) => chunk.type === 'chunk' && chunk.isDynamicEntry && chunk.name === 'rive-runtime',
+        );
+        const meta = runtime ? `<meta name="rive-runtime" content="/${runtime.fileName}">` : '';
+        return output.replace('</head>', `${meta}${fonts}<style>${code.toString()}</style></head>`);
       },
     },
   };

@@ -1,6 +1,6 @@
 import { isDifficulty } from '@/config';
 import { queryButtons, ui } from '@/dom';
-import { onFirstEngage } from '@/engage';
+import { afterSettle, onFirstEngage } from '@/engage';
 import {
   chooseDifficulty,
   chooseLang,
@@ -14,7 +14,7 @@ import {
 } from '@/game/flow';
 import { applyTranslations, isLang } from '@/i18n';
 import { bindInput } from '@/input';
-import { loadScene, resizeScene } from '@/scene/rive';
+import { loadScene, prefetchScene, resizeScene } from '@/scene/rive';
 import { renderDifficulty, renderMenu } from '@/ui/menu';
 
 function bindControls(): void {
@@ -47,6 +47,8 @@ renderDifficulty();
 renderMenu();
 
 window.addEventListener('resize', resizeScene);
+
+afterSettle(prefetchScene);
 
 onFirstEngage(() => {
   void loadScene({

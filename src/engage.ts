@@ -1,4 +1,14 @@
-const EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel'] as const;
+const EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel'] as const;
+
+export function afterSettle(action: () => void): void {
+  const idle = () => {
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => action());
+    else setTimeout(action, 200);
+  };
+  const next = () => requestAnimationFrame(() => window.setTimeout(idle));
+  if (document.readyState === 'complete') next();
+  else window.addEventListener('load', next, { once: true });
+}
 const FALLBACK_MS = 15000;
 
 export function onFirstEngage(action: () => void): void {
