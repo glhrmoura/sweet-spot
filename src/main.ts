@@ -1,5 +1,6 @@
 import { isDifficulty } from '@/config';
 import { queryButtons, ui } from '@/dom';
+import { onFirstEngage } from '@/engage';
 import {
   chooseDifficulty,
   chooseLang,
@@ -47,9 +48,11 @@ renderMenu();
 
 window.addEventListener('resize', resizeScene);
 
-loadScene({
-  onReady: handleReady,
-  onIdle: handleIdle,
-  onBusy: handleBusy,
-  onResult: handleResult,
+onFirstEngage(() => {
+  void loadScene({
+    onReady: handleReady,
+    onIdle: handleIdle,
+    onBusy: handleBusy,
+    onResult: handleResult,
+  });
 });

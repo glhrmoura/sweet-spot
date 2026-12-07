@@ -157,9 +157,13 @@ function finish(): void {
 export function newGame(): void {
   if (!game.ready) {
     game.wantStart = true;
+    stage.classList.add('is-loading');
+    ui.start.setAttribute('aria-busy', 'true');
     return;
   }
   game.wantStart = false;
+  stage.classList.remove('is-loading');
+  ui.start.removeAttribute('aria-busy');
   game.run += 1;
   resetRound();
   ui.menu.hidden = true;

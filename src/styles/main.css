@@ -263,6 +263,16 @@ body {
   }
 }
 
+.stage.is-loading #start {
+  animation: loading 0.9s ease-in-out infinite;
+}
+
+@keyframes loading {
+  50% {
+    opacity: 0.6;
+  }
+}
+
 .streak {
   position: absolute;
   top: 14.5cqh;
